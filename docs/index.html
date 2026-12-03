@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yagfif — yet another good first issue finder</title>
+  <meta name="description" content="Find open GitHub issues by label, language, and keywords. Built on the GitHub REST API.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#">yagfif</a>
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="#search-form">Search</a>
+          <a class="nav-link" href="about/">About</a>
+          <a class="nav-link" href="https://docs.github.com/en/rest/search/search?apiVersion=2022-11-28#search-issues-and-pull-requests" target="_blank" rel="noopener noreferrer">GitHub API</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <p class="intro-tag">yet another good first issue finder</p>
+        <h1>Find an issue. Make your first patch.</h1>
+        <p class="lede">Search open GitHub issues by language, label, and keywords. Pick one, read the thread, and leave it better than you found it.</p>
+      </section>
+
+      <section class="search-panel" aria-label="Search filters">
+        <form id="search-form">
+          <div class="field-grid">
+            <div class="field field-wide">
+              <label for="q-input">Keywords</label>
+              <input id="q-input" class="input" type="text" placeholder="docs, tests, accessibility..." autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="lang-input">Language</label>
+              <input id="lang-input" class="input" type="text" placeholder="Any" list="language-list" autocomplete="off">
+              <datalist id="language-list">
+                <option value="JavaScript"></option>
+                <option value="TypeScript"></option>
+                <option value="Python"></option>
+                <option value="Go"></option>
+                <option value="Rust"></option>
+                <option value="Java"></option>
+                <option value="C"></option>
+                <option value="C++"></option>
+                <option value="C#"></option>
+                <option value="Ruby"></option>
+                <option value="PHP"></option>
+                <option value="Swift"></option>
+                <option value="Kotlin"></option>
+                <option value="Dart"></option>
+                <option value="Scala"></option>
+                <option value="Elixir"></option>
+                <option value="Haskell"></option>
+                <option value="Lua"></option>
+                <option value="R"></option>
+                <option value="Shell"></option>
+                <option value="HTML"></option>
+                <option value="CSS"></option>
+                <option value="Vue"></option>
+                <option value="Svelte"></option>
+                <option value="Zig"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="label-input">Label</label>
+              <input id="label-input" class="input" type="text" value="good first issue" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sort-input">Sort</label>
+              <select id="sort-input" class="input">
+                <option value="updated-desc">Recently updated</option>
+                <option value="created-desc">Newest</option>
+                <option value="comments-asc">Fewest comments</option>
+                <option value="reactions-desc">Most reactions</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="search-btn" class="btn btn-primary" type="submit">Search</button>
+            <p class="form-note">Open issues only. Results come from the public GitHub Search API.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <div class="results-head">
+          <h2 id="results-title">Issues</h2>
+          <p id="results-meta" class="results-meta">No search yet.</p>
+        </div>
+        <div id="results-body">
+          <div class="placeholder">
+            <p>Try: <button type="button" class="inline-btn preset" data-lang="Python" data-label="good first issue" data-q="">Python</button>, <button type="button" class="inline-btn preset" data-lang="JavaScript" data-label="good first issue" data-q="docs">JavaScript + docs</button>, or <button type="button" class="inline-btn preset" data-lang="" data-label="help wanted" data-q="">help wanted (any language)</button>.</p>
+          </div>
+        </div>
+        <div id="pagination" class="pagination" hidden>
+          <button id="prev-btn" class="btn btn-muted" type="button">Prev</button>
+          <span id="page-info" class="page-info"></span>
+          <button id="next-btn" class="btn btn-muted" type="button">Next</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="wrap footer">
+      <p>Built with the <a href="https://docs.github.com/en/rest/search/search?apiVersion=2022-11-28#search-issues-and-pull-requests" target="_blank" rel="noopener noreferrer">GitHub Search API</a>. Not affiliated with GitHub.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
